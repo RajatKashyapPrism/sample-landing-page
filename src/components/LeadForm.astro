@@ -1,0 +1,151 @@
+---
+// LeadForm.astro - Lead capture form component
+---
+
+<form id="lead-form" class="lead-form">
+  <div class="lead-form__field">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required placeholder="Your name" />
+  </div>
+
+  <div class="lead-form__field">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com" />
+  </div>
+
+  <div class="lead-form__field">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+  </div>
+
+  <button type="submit" class="lead-form__submit">
+    <span class="lead-form__submit-text">Send Message</span>
+    <span class="lead-form__submit-loading" hidden>Sending...</span>
+  </button>
+
+  <div id="form-status" class="lead-form__status" hidden></div>
+</form>
+
+<style>
+  .lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md, 1rem);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .lead-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm, 0.5rem);
+  }
+
+  .lead-form__field label {
+    font-weight: 600;
+    color: var(--color-text, #111);
+  }
+
+  .lead-form__field input,
+  .lead-form__field textarea {
+    padding: var(--spacing-sm, 0.75rem);
+    border: 1px solid var(--color-border, #e5e5e5);
+    border-radius: var(--border-radius, 0.5rem);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .lead-form__field input:focus,
+  .lead-form__field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary, #3b82f6);
+  }
+
+  .lead-form__submit {
+    padding: var(--spacing-sm, 0.75rem) var(--spacing-lg, 1.5rem);
+    background-color: var(--color-primary, #3b82f6);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius, 0.5rem);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .lead-form__submit:hover:not(:disabled) {
+    background-color: var(--color-primary-dark, #2563eb);
+  }
+
+  .lead-form__submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .lead-form__status {
+    padding: var(--spacing-sm, 0.75rem);
+    border-radius: var(--border-radius, 0.5rem);
+    text-align: center;
+  }
+
+  .lead-form__status.success {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  .lead-form__status.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+</style>
+
+<script>
+  import { submitLead } from '../lib/api.js'
+
+  const form = document.getElementById('lead-form') as HTMLFormElement | null
+  const submitBtn = form?.querySelector('.lead-form__submit')
+  const submitText = form?.querySelector('.lead-form__submit-text')
+  const submitLoading = form?.querySelector('.lead-form__submit-loading')
+  const statusEl = document.getElementById('form-status')
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const formData = new FormData(form)
+    const data = {
+      name: formData.get('name') as string,
+      email: formData.get('email') as string,
+      message: formData.get('message') as string,
+    }
+
+    // Show loading state
+    submitBtn?.setAttribute('disabled', 'true')
+    submitText?.setAttribute('hidden', 'true')
+    submitLoading?.removeAttribute('hidden')
+    statusEl?.setAttribute('hidden', 'true')
+
+    try {
+      await submitLead(data)
+      
+      // Show success
+      statusEl?.removeAttribute('hidden')
+      statusEl?.classList.remove('error')
+      statusEl?.classList.add('success')
+      if (statusEl) statusEl.textContent = 'Thank you! We\'ll be in touch soon.'
+      form.reset()
+    } catch (err) {
+      // Show error
+      statusEl?.removeAttribute('hidden')
+      statusEl?.classList.remove('success')
+      statusEl?.classList.add('error')
+      const errorMessage = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+      if (statusEl) statusEl.textContent = errorMessage
+    } finally {
+      // Reset button
+      submitBtn?.removeAttribute('disabled')
+      submitText?.removeAttribute('hidden')
+      submitLoading?.setAttribute('hidden', 'true')
+    }
+  })
+</script>

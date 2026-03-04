@@ -1,0 +1,52 @@
+---
+// thank-you.astro - Thank you page after form submission
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Thank You | Brand">
+  <section class="thank-you">
+    <div class="thank-you__container">
+      <h1>Thank You!</h1>
+      <p>Your message has been received. We'll get back to you as soon as possible.</p>
+      <a href="/" class="thank-you__link">← Back to Home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thank-you {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl, 4rem) var(--spacing-md, 1rem);
+  }
+
+  .thank-you__container {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  .thank-you__container h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-text, #111);
+    margin-bottom: var(--spacing-md, 1rem);
+  }
+
+  .thank-you__container p {
+    font-size: 1.125rem;
+    color: var(--color-text-muted, #666);
+    margin-bottom: var(--spacing-lg, 2rem);
+  }
+
+  .thank-you__link {
+    color: var(--color-primary, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .thank-you__link:hover {
+    color: var(--color-primary-dark, #2563eb);
+  }
+</style>

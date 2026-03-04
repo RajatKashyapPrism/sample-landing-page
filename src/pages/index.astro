@@ -1,0 +1,30 @@
+---
+// index.astro - Home page
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/Hero.astro'
+import LeadForm from '../components/LeadForm.astro'
+---
+
+<BaseLayout title="Home | Brand">
+  <Hero 
+    headline="Build Something Amazing Today"
+    subheadline="We help businesses transform their ideas into powerful digital experiences. Let's create something extraordinary together."
+    ctaText="Get Started"
+    ctaHref="#contact"
+  />
+
+  <section id="about" class="section">
+    <div class="container text-center">
+      <h2>About Us</h2>
+      <p>We're a team of passionate creators dedicated to delivering exceptional results. With years of experience and a commitment to excellence, we bring your vision to life.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="text-center">Get In Touch</h2>
+      <p class="text-center">Ready to start your project? Fill out the form below and we'll get back to you within 24 hours.</p>
+      <LeadForm />
+    </div>
+  </section>
+</BaseLayout>
